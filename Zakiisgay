@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEME HUB | Internet Chaos</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;800&display=swap');
+
+:root {
+  --blue: #00eaff;
+  --purple: #a855f7;
+  --bg: #080914;
+  --card: #121529;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Inter, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, #00eaff12, transparent 35%),
+    radial-gradient(circle at 80% 60%, #a855f718, transparent 35%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: #0c0e1c;
+  border-bottom: 1px solid #252b48;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  font-family: Orbitron, sans-serif;
+  font-size: 22px;
+  color: var(--blue);
+  text-shadow: 0 0 15px var(--blue);
+}
+
+nav a {
+  color: #b8c0d8;
+  text-decoration: none;
+  margin-left: 20px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: var(--blue);
+}
+
+.hero {
+  text-align: center;
+  padding: 100px 20px 75px;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--blue);
+  border: 1px solid var(--blue);
+  padding: 9px 18px;
+  border-radius: 30px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  box-shadow: 0 0 15px #00eaff33;
+}
+
+h1 {
+  font-family: Orbitron, sans-serif;
+  font-size: clamp(35px, 8vw, 75px);
+  margin: 28px 0 15px;
+}
+
+.gradient {
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.hero p {
+  color: #9da8c4;
+  line-height: 1.8;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.main-btn {
+  background: var(--blue);
+  color: #080914;
+  padding: 15px 25px;
+  border-radius: 9px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px #00eaff55;
+}
+
+.main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 30px var(--blue);
+}
+
+section {
+  padding: 65px 8%;
+  text-align: center;
+}
+
+h2 {
+  font-family: Orbitron, sans-serif;
+  font-size: 26px;
+  color: var(--blue);
+}
+
+.subtitle {
+  color: #8590ac;
+  font-size: 14px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #293252;
+  border-radius: 16px;
+  padding: 25px;
+  margin: 25px auto;
+  max-width: 700px;
+  box-shadow: 0 0 25px #0005;
+}
+
+.meme {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #151e3b, #211536);
+  border-radius: 12px;
+  padding: 25px;
+  margin: 20px 0;
+}
+
+.meme-emoji {
+  font-size: 65px;
+  margin-bottom: 15px;
+}
+
+.meme-text {
+  font-size: 19px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+.meme button, .secondary-btn {
+  background: #a855f7;
+  color: white;
+  padding: 13px 22px;
+  border-radius: 8px;
+}
+
+.secondary-btn {
+  background: #202b49;
+  border: 1px solid #39466a;
+}
+
+.meme button:hover, .secondary-btn:hover {
+  transform: scale(1.05);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+  max-width: 950px;
+  margin: 30px auto;
+}
+
+.feature {
+  background: var(--card);
+  border: 1px solid #293252;
+  padding: 25px;
+  border-radius: 14px;
+}
+
+.feature .emoji {
+  font-size: 40px;
+}
+
+.feature h3 {
+  color: var(--purple);
+}
+
+.feature p {
+  color: #9da8c4;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stat {
+  font-family: Orbitron, sans-serif;
+  color: var(--blue);
+  font-size: 28px;
+  margin: 10px;
+}
+
+.leaderboard {
+  max-width: 600px;
+  margin: 25px auto;
+  text-align: left;
+}
+
+.player {
+  background: #151a30;
+  border: 1px solid #283451;
+  padding: 17px;
+  margin: 10px 0;
+  border-radius: 9px;
+  display: flex;
+  justify-content: space-between;
+}
+
+#loadingBar {
+  height: 12px;
+  width: 100%;
+  background: #242a43;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+#progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  transition: width .1s;
+}
+
+#loadingText {
+  color: var(--purple);
+  font-weight: bold;
+}
+
+footer {
+  padding: 30px;
+  background: #0c0e1c;
+  text-align: center;
+  color: #65708b;
+  font-size: 12px;
+  border-top: 1px solid #252b48;
+}
+
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 100px);
+  background: #171d35;
+  border: 1px solid var(--blue);
+  padding: 14px 22px;
+  border-radius: 10px;
+  transition: .3s;
+  z-index: 100;
+}
+
+#toast.show {
+  transform: translate(-50%, 0);
+}
+
+@media(max-width: 600px) {
+  nav {
+    padding: 16px 4%;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  nav a {
+    margin-left: 9px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding-top: 75px;
+  }
+
+  section {
+    padding: 50px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">MEME HUB.</div>
+  <div>
+    <a href="#memes">Memes</a>
+    <a href="#features">Features</a>
+    <a href="#leaderboard">Leaderboard</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="tag">THE INTERNET'S MOST USELESS WEBSITE</div>
+
+  <h1>WELCOME TO<br>
+    <span class="gradient">MEME HUB</span>
+  </h1>
+
+  <p>
+    No logic. No purpose. Just pure internet chaos.<br>
+    Your daily dose of questionable humor.
+  </p>
+
+  <button class="main-btn" onclick="scrollToMemes()">
+    ENTER THE CHAOS →
+  </button>
+</header>
+
+<section id="memes">
+  <h2>🎭 RANDOM MEME GENERATOR</h2>
+  <p class="subtitle">Click the button. Receive questionable wisdom.</p>
+
+  <div class="card">
+    <div class="meme">
+      <div class="meme-emoji" id="memeEmoji">🗿</div>
+      <div class="meme-text" id="memeText">
+        Loading legendary meme...
+      </div>
+    </div>
+
+    <button class="main-btn" onclick="newMeme()">
+      GENERATE MEME 🔥
+    </button>
+
+    <button class="secondary-btn" onclick="copyMeme()">
+      COPY MEME
+    </button>
+
+    <p class="subtitle" id="memeCount">Memes generated: 0</p>
+  </div>
+</section>
+
+<section id="features">
+  <h2>⚡ HUB FEATURES</h2>
+  <p class="subtitle">Features nobody asked for.</p>
+
+  <div class="grid">
+
+    <div class="feature">
+      <div class="emoji">🧠</div>
+      <h3>Brain Power</h3>
+      <p>Our scientists have confirmed that thinking is optional.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🚀</div>
+      <h3>Ultra Speed</h3>
+      <p>We load at the speed of a potato with WiFi.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">💀</div>
+      <h3>Maximum Chaos</h3>
+      <p>There is no explanation. There never will be.</p>
+    </div>
+
+    <div class="feature">
+      <div class="emoji">🏆</div>
+      <h3>Certified Memes</h3>
+      <p>Certified by absolutely nobody.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="leaderboard">
+  <h2>🏆 MEME LEGENDS</h2>
+  <p class="subtitle">100% fictional leaderboard. Extremely important.</p>
+
+  <div class="leaderboard">
+    <div class="player">
+      <span>🥇 The Potato</span>
+      <strong>999999 XP</strong>
+    </div>
+
+    <div class="player">
+      <span>🥈 John Internet</span>
+      <strong>500000 XP</strong>
+    </div>
+
+    <div class="player">
+      <span>🥉 Unknown NPC</span>
+      <strong>42069 XP</strong>
+    </div>
+
+    <div class="player">
+      <span>💀 You</span>
+      <strong id="yourXP">0 XP</strong>
+    </div>
+  </div>
+
+  <button class="main-btn" onclick="gainXP()">
+    FARM AURA 🗿
+  </button>
+
+  <p class="subtitle" id="xpMessage">Your aura is currently unknown.</p>
+</section>
+
+<section id="loading">
+  <h2>🖥️ IMPORTANT SYSTEM</h2>
+  <p class="subtitle">Calculating your internet importance...</p>
+
+  <div id="loadingBar">
+    <div id="progress"></div>
+  </div>
+
+  <p id="loadingText">System idle.</p>
+
+  <button class="secondary-btn" onclick="startLoading()">
+    CALCULATE MY IMPORTANCE
+  </button>
+</section>
+
+<footer>
+  MEME HUB © 2026 | Powered by questionable decisions.<br><br>
+  No memes were harmed in the making of this website.
+</footer>
+
+<div id="toast"></div>
+
+<script>
+const memes = [
+  ["🗿", "Bro has negative social battery."],
+  ["💀", "I studied for 5 minutes. I deserve a holiday."],
+  ["🐸", "When the WiFi disconnects for 0.2 seconds."],
+  ["🍞", "The bread is plotting something."],
+  ["😭", "Me laughing at my own joke."],
+  ["🧠", "1000 IQ. 0 common sense."],
+  ["🚶", "Bro really thought he was the main character."],
+  ["🐈", "The cat knows what you did."],
+  ["🔥", "Absolute cinema."],
+  ["🤡", "Me making plans and immediately cancelling them."],
+  ["🥔", "My computer after opening 2 tabs."],
+  ["🦆", "The duck has more authority than me."],
+  ["👁️", "You have been observed."],
+  ["💻", "It works on my machine."],
+  ["🫠", "Everything is fine. Probably."]
+];
+
+let count = 0;
+let xp = 0;
+let currentMeme = memes[0];
+
+function newMeme() {
+  let next;
+
+  do {
+    next = memes[Math.floor(Math.random() * memes.length)];
+  } while (next === currentMeme && memes.length > 1);
+
+  currentMeme = next;
+  count++;
+
+  document.getElementById("memeEmoji").textContent = next[0];
+  document.getElementById("memeText").textContent = next[1];
+  document.getElementById("memeCount").textContent =
+    "Memes generated: " + count;
+
+  showToast("NEW MEME UNLOCKED 🔥");
+}
+
+async function copyMeme() {
+  const text = currentMeme[0] + " " + currentMeme[1];
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Meme copied! 📋");
+  } catch {
+    showToast("Copy unavailable. " + text);
+  }
+}
+
+function gainXP() {
+  const amount = Math.floor(Math.random() * 5000) + 100;
+
+  xp += amount;
+
+  document.getElementById("yourXP").textContent =
+    xp.toLocaleString() + " XP";
+
+  document.getElementById("xpMessage").textContent =
+    "You gained " + amount.toLocaleString() +
+    " aura points. Absolutely legendary.";
+
+  showToast("AURA INCREASED 🗿");
+}
+
+let loading = false;
+
+function startLoading() {
+  if (loading) {
+    showToast("Already calculating...");
+    return;
+  }
+
+  loading = true;
+
+  let progress = 0;
+  const bar = document.getElementById("progress");
+  const text = document.getElementById("loadingText");
+
+  bar.style.width = "0%";
+  text.textContent = "Analyzing brain cells...";
+
+  const messages = [
+    "Analyzing brain cells...",
+    "Contacting the meme council...",
+    "Calculating aura...",
+    "Downloading more RAM...",
+    "Almost doing something...",
+    "ERROR: Too much awesomeness."
+  ];
+
+  const timer = setInterval(() => {
+    progress += Math.floor(Math.random() * 13) + 5;
+
+    if (progress >= 100) {
+      progress = 100;
+      clearInterval(timer);
+
+      text.textContent = "RESULT: 100% CERTIFIED LEGEND 🗿";
+      showToast("Calculation complete!");
+      loading = false;
+    } else {
+      text.textContent =
+        messages[Math.min(
+          Math.floor(progress / 20),
+          messages.length - 1
+        )];
+    }
+
+    bar.style.width = progress + "%";
+  }, 250);
+}
+
+function scrollToMemes() {
+  document.getElementById("memes").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2200);
+}
+</script>
+
+</body>
+</html>
